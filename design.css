@@ -1,0 +1,703 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --pink: #ffb5e5;
+    --purple: #c49bff;
+    --gold: #ffe6a8;
+    --white: #ffffff;
+}
+
+body {
+    min-height: 100vh;
+    background: #10071e;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+}
+
+#universe {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+}
+
+#universe canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.vignette {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: radial-gradient(
+        ellipse,
+        transparent 30%,
+        rgba(8, 3, 20, .5) 100%
+    );
+}
+
+.screen {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 20px 110px;
+    text-align: center;
+    animation: screenAppear 1s ease;
+}
+
+.hidden {
+    display: none !important;
+}
+
+@keyframes screenAppear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-content,
+.birthday-content {
+    max-width: 850px;
+    width: 100%;
+}
+
+.crown {
+    font-size: 65px;
+    color: var(--gold);
+    text-shadow: 0 0 30px #ffc1ed;
+    animation: float 4s ease-in-out infinite;
+}
+
+.eyebrow {
+    font-size: 10px;
+    letter-spacing: 5px;
+    color: #e9caff;
+    margin: 22px 0;
+    line-height: 2;
+}
+
+.hero h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(45px, 9vw, 85px);
+    font-weight: 400;
+    text-shadow: 0 0 30px #e7aaff;
+}
+
+.hero-name {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(65px, 13vw, 120px);
+    color: #ffbce8;
+    text-shadow:
+        0 0 10px #ff9ddf,
+        0 0 35px #d56bff,
+        0 0 70px #a65bff;
+    animation: nameGlow 3s infinite alternate;
+}
+
+@keyframes nameGlow {
+    from {
+        text-shadow: 0 0 15px #ff9ddf;
+    }
+    to {
+        text-shadow: 0 0 45px #ff9ddf, 0 0 80px #a65bff;
+    }
+}
+
+.divider {
+    color: var(--gold);
+    margin: 25px;
+    font-size: 30px;
+}
+
+.hero-description,
+.birthday-message,
+.section-description,
+.final-message {
+    max-width: 570px;
+    line-height: 2;
+    color: #f0dffb;
+    font-size: 14px;
+    margin: 15px auto 25px;
+}
+
+.main-btn {
+    position: relative;
+    padding: 15px 30px;
+    margin: 20px 8px;
+    border: 1px solid rgba(255,255,255,.5);
+    border-radius: 50px;
+    color: white;
+    background: linear-gradient(120deg, #d75ebc, #8b50d5, #be72de);
+    background-size: 200%;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 0 25px rgba(211, 104, 255, .35);
+    transition: .4s;
+}
+
+.main-btn:hover {
+    transform: translateY(-5px) scale(1.04);
+    background-position: right;
+    box-shadow: 0 0 40px #e68cff;
+}
+
+.bottom-note {
+    margin-top: 35px;
+    font-size: 11px;
+    color: #d8b8f2;
+}
+
+.music-btn {
+    position: fixed;
+    z-index: 20;
+    right: 20px;
+    top: 20px;
+    padding: 12px 20px;
+    border: 1px solid #dcb1ff;
+    border-radius: 30px;
+    color: white;
+    background: rgba(96, 39, 126, .5);
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+}
+
+.birthday-heading {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(55px, 10vw, 100px);
+    color: #ffe0f5;
+    text-shadow: 0 0 30px #ff91dd;
+}
+
+.dish-name {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(38px, 7vw, 65px);
+    color: #ffb5e6;
+    text-shadow: 0 0 25px #f36bca;
+    margin: 15px 0;
+}
+
+.sparkle {
+    color: #ffe6a8;
+    font-size: 28px;
+    letter-spacing: 15px;
+}
+
+.signature {
+    font-family: 'Great Vibes', cursive;
+    font-size: 35px;
+    color: #ffb8e6;
+    margin: 20px;
+}
+
+/* 3D Cake */
+
+.cake-area {
+    perspective: 1000px;
+    margin: 55px auto 30px;
+    height: 230px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.cake-glow {
+    position: absolute;
+    width: 240px;
+    height: 100px;
+    background: #ff70db;
+    filter: blur(70px);
+    top: 60px;
+    opacity: .5;
+}
+
+.cake {
+    width: 210px;
+    height: 150px;
+    position: relative;
+    transform-style: preserve-3d;
+    animation: cakeFloat 4s ease-in-out infinite;
+    cursor: pointer;
+    z-index: 2;
+}
+
+@keyframes cakeFloat {
+    0%, 100% {
+        transform: rotateX(-5deg) rotateY(-15deg) translateY(0);
+    }
+    50% {
+        transform: rotateX(5deg) rotateY(15deg) translateY(-12px);
+    }
+}
+
+.cake-bottom,
+.cake-middle,
+.cake-top {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    box-shadow: inset -12px -8px 15px rgba(0,0,0,.2);
+}
+
+.cake-bottom {
+    width: 210px;
+    height: 85px;
+    top: 72px;
+    background: linear-gradient(90deg, #9b397d, #ff9bd9, #a6428c);
+}
+
+.cake-middle {
+    width: 185px;
+    height: 70px;
+    top: 43px;
+    background: linear-gradient(90deg, #c35ba7, #ffd1ed, #b44b9c);
+}
+
+.cake-top {
+    width: 160px;
+    height: 55px;
+    top: 20px;
+    background: linear-gradient(90deg, #ffb2e4, #fff0fa, #ee9bd3);
+}
+
+.cake-plate {
+    position: absolute;
+    width: 245px;
+    height: 35px;
+    border-radius: 50%;
+    background: linear-gradient(90deg, #a16bc9, #f2d8ff, #a16bc9);
+    top: 130px;
+    left: 50%;
+    transform: translateX(-50%);
+    box-shadow: 0 5px 20px #dc8bff;
+}
+
+.candles {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 27px;
+    z-index: 4;
+}
+
+.candles span {
+    height: 35px;
+    width: 8px;
+    border-radius: 5px;
+    background: repeating-linear-gradient(
+        45deg, white, white 4px, #ff85d2 4px, #ff85d2 8px
+    );
+}
+
+.flames {
+    position: absolute;
+    top: -20px;
+    z-index: 5;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 27px;
+}
+
+.flame {
+    width: 13px;
+    height: 20px;
+    border-radius: 50% 50% 30% 30%;
+    background: linear-gradient(#fff, #ffe46d, #ff7c28);
+    box-shadow: 0 0 20px #ffb52e;
+    animation: flicker .5s infinite alternate;
+}
+
+@keyframes flicker {
+    to {
+        transform: scale(.8) rotate(5deg);
+        opacity: .7;
+    }
+}
+
+.flames.blown .flame {
+    display: none;
+}
+
+.cake-instruction {
+    position: absolute;
+    top: 185px;
+    width: 300px;
+    color: #ffe0f5;
+    font-size: 11px;
+}
+
+/* Sections */
+
+.content-section {
+    max-width: 1200px;
+    margin: auto;
+}
+
+.section-title {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(50px, 9vw, 80px);
+    color: #ffb8e8;
+    text-shadow: 0 0 25px #dc84ff;
+}
+
+.gift-grid {
+    width: 100%;
+    max-width: 950px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin: 40px auto;
+}
+
+.gift-card {
+    padding: 35px 15px;
+    border: 1px solid rgba(255,255,255,.3);
+    background: linear-gradient(
+        145deg,
+        rgba(255,255,255,.16),
+        rgba(130,64,173,.12)
+    );
+    border-radius: 25px;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 15px 40px rgba(0,0,0,.25);
+    cursor: pointer;
+    transition: .5s;
+    transform-style: preserve-3d;
+}
+
+.gift-card:hover {
+    transform: translateY(-15px) rotateY(8deg) scale(1.04);
+    border-color: #ffb4ed;
+    box-shadow: 0 0 30px rgba(255,140,230,.4);
+}
+
+.gift-icon {
+    font-size: 55px;
+    margin-bottom: 20px;
+    filter: drop-shadow(0 0 15px #ff9de4);
+}
+
+.gift-card h3 {
+    color: #ffd2f1;
+    font-size: 17px;
+}
+
+.gift-card p {
+    color: #dec8f0;
+    font-size: 12px;
+    margin: 12px 0;
+}
+
+.gift-card span {
+    color: #ffe2a5;
+    font-size: 12px;
+}
+
+/* Gallery */
+
+.upload-btn {
+    display: inline-block;
+    padding: 14px 25px;
+    background: linear-gradient(120deg, #d75ebc, #8b50d5);
+    border-radius: 40px;
+    cursor: pointer;
+    margin: 20px;
+    font-size: 13px;
+}
+
+
+.photo-gallery {
+    max-width: 1000px;
+    width: 100%;
+    margin: 35px auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 25px;
+    align-items: center;
+}
+
+.photo-card {
+    width: 100%;
+    height: 300px;
+    padding: 10px;
+    overflow: hidden;
+    border-radius: 22px;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+
+    background: linear-gradient(
+        145deg,
+        rgba(255,255,255,0.2),
+        rgba(190,120,255,0.15)
+    );
+
+    box-shadow: 0 10px 35px rgba(0,0,0,0.4);
+    transition: 0.4s;
+}
+
+.photo-card img {
+    width: 100%;
+    height: 100%;
+    display: block;
+
+    object-fit: contain;
+    object-position: center;
+
+    border-radius: 15px;
+    background: rgba(20, 8, 35, 0.8);
+}
+
+.photo-card:hover {
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 0 30px #eea0e9;
+}
+
+
+.photo-card img {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+}
+
+/* Letter */
+
+.letter-card {
+    max-width: 620px;
+    width: 100%;
+    margin: 35px auto;
+    padding: 40px 35px;
+    background: linear-gradient(145deg, rgba(255,235,249,.95), rgba(225,197,255,.94));
+    color: #572a60;
+    border-radius: 8px 35px 8px 35px;
+    box-shadow: 0 0 50px rgba(241,159,255,.3);
+    text-align: left;
+    line-height: 2;
+    transform: rotateX(2deg);
+}
+
+.letter-heading {
+    font-family: 'Great Vibes', cursive;
+    font-size: 34px;
+    margin-bottom: 20px;
+}
+
+.letter-card p {
+    margin-bottom: 18px;
+    font-size: 13px;
+}
+
+.letter-ending {
+    font-family: 'Great Vibes', cursive;
+    font-size: 28px !important;
+    color: #a33d88;
+}
+
+.letter-signature {
+    text-align: right;
+    font-family: 'Great Vibes', cursive;
+    font-size: 25px !important;
+}
+
+/* Final */
+
+.final-heart {
+    font-size: 100px;
+    animation: heartbeat 1.5s infinite;
+    filter: drop-shadow(0 0 30px #ff65c9);
+}
+
+@keyframes heartbeat {
+    50% { transform: scale(1.2); }
+}
+
+.final-title {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(50px, 10vw, 90px);
+    color: #ffc2ed;
+    text-shadow: 0 0 30px #ff91dd;
+}
+
+.text-btn {
+    border: none;
+    background: none;
+    color: #e9c7ff;
+    cursor: pointer;
+    margin: 15px;
+}
+
+/* Bottom navigation */
+
+.bottom-nav {
+    position: fixed;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(95%, 480px);
+    z-index: 15;
+    display: flex;
+    justify-content: space-around;
+    padding: 12px;
+    border-radius: 30px;
+    background: rgba(49, 20, 76, .8);
+    border: 1px solid rgba(255,255,255,.25);
+    backdrop-filter: blur(15px);
+}
+
+.bottom-nav button {
+    border: none;
+    background: none;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    font-size: 17px;
+}
+
+.bottom-nav span {
+    font-size: 9px;
+}
+
+/* Modal */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: rgba(8, 2, 18, .8);
+    backdrop-filter: blur(10px);
+}
+
+.modal-card {
+    position: relative;
+    max-width: 480px;
+    width: 100%;
+    padding: 45px 25px;
+    border-radius: 30px;
+    border: 1px solid #e7b1ff;
+    background: linear-gradient(145deg, #49215d, #211037);
+    box-shadow: 0 0 50px #a85ee5;
+    animation: screenAppear .5s ease;
+}
+
+.close-btn {
+    position: absolute;
+    top: 12px;
+    right: 20px;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+.modal-icon {
+    font-size: 60px;
+    margin-bottom: 20px;
+}
+
+.modal-card h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 42px;
+    color: #ffc0eb;
+    margin-bottom: 20px;
+}
+
+.modal-card p {
+    font-size: 14px;
+    line-height: 2;
+    color: #f0d9ff;
+}
+
+/* Fireworks particles */
+
+.particle {
+    position: fixed;
+    z-index: 25;
+    pointer-events: none;
+    font-size: 22px;
+    animation: burst 2.5s ease-out forwards;
+}
+
+@keyframes burst {
+    0% {
+        transform: translate(0,0) scale(.3);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(var(--x), var(--y)) rotate(360deg) scale(1.5);
+        opacity: 0;
+    }
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+/* Responsive */
+
+@media(max-width: 700px) {
+
+    .gift-grid {
+        grid-template-columns: 1fr;
+        max-width: 400px;
+    }
+
+    .gift-card {
+        padding: 25px;
+    }
+
+    .screen {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .letter-card {
+        padding: 30px 20px;
+    }
+
+    .eyebrow {
+        letter-spacing: 3px;
+        font-size: 9px;
+    }
+}
+
+@media(max-width: 400px) {
+    .music-btn {
+        right: 10px;
+        top: 10px;
+    }
+
+    .bottom-nav {
+        padding: 10px 5px;
+    }
+}

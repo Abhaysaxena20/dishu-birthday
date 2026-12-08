@@ -1,0 +1,321 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dishu's Birthday Universe ❤️</title>
+
+    <link rel="stylesheet" href="design.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cinzel:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+
+<body>
+
+    <!-- 3D Background -->
+    <div id="universe"></div>
+    <div class="vignette"></div>
+
+    <!-- Music -->
+    <audio id="birthdayMusic" src="./music/dishu-birthday.mp3" loop></audio>
+
+<button class="music-btn" id="musicBtn" onclick="toggleMusic()">
+    ♪ Music
+</button>
+
+    <!-- Landing Screen -->
+    <section class="screen hero" id="home">
+
+        <div class="hero-content">
+
+            <div class="crown">♛</div>
+
+            <p class="eyebrow">A MAGICAL WORLD CREATED FOR YOU</p>
+
+            <h1>Welcome to</h1>
+
+            <h2 class="hero-name">Dishu's World</h2>
+
+            <div class="divider">
+                <span>✧</span>
+            </div>
+
+            <p class="hero-description">
+                Somewhere between dreams and heaven,
+                a beautiful world exists just for you.
+            </p>
+
+            <button class="main-btn" onclick="enterWorld()">
+                Enter Your Magical World ✨
+            </button>
+
+            <p class="bottom-note">Made with endless love ❤️</p>
+
+        </div>
+    </section>
+
+
+    <!-- Main Birthday Screen -->
+    <section class="screen birthday-section hidden" id="birthday">
+
+        <div class="birthday-content">
+
+            <div class="sparkle">✦ ✧ ✦</div>
+
+            <p class="eyebrow">TODAY THE UNIVERSE CELEBRATES YOU</p>
+
+            <h1 class="birthday-heading">
+                Happy Birthday
+            </h1>
+
+            <h2 class="dish-name">My Love, Dishu ❤️</h2>
+
+            <div class="cake-area">
+
+                <div class="cake-glow"></div>
+
+                <div class="cake" id="cake" onclick="blowCandles()">
+
+                    <div class="flames" id="flames">
+                        <span class="flame"></span>
+                        <span class="flame"></span>
+                        <span class="flame"></span>
+                    </div>
+
+                    <div class="candles">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+
+                    <div class="cake-top"></div>
+                    <div class="cake-middle"></div>
+                    <div class="cake-bottom"></div>
+
+                    <div class="cake-plate"></div>
+
+                </div>
+
+                <p class="cake-instruction" id="cakeInstruction">
+                    ✨ Tap the cake to blow out your candles ✨
+                </p>
+
+            </div>
+
+            <p class="birthday-message">
+                You make the world a more beautiful place.
+                May your smile shine forever, your dreams
+                come true, and your life be filled with
+                endless happiness.
+            </p>
+
+            <p class="signature">
+                Forever Yours ❤️
+            </p>
+
+            <button class="main-btn" onclick="showSection('surprises')">
+                Discover Your Surprises 🎁
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- Surprise Section -->
+    <section class="screen content-section hidden" id="surprises">
+
+        <p class="eyebrow">A LITTLE MAGIC FOR SOMEONE SPECIAL</p>
+
+        <h1 class="section-title">Dear Dishu ❤️</h1>
+
+        <p class="section-description">
+            Three little surprises, made especially for you.
+        </p>
+
+        <div class="gift-grid">
+
+            <div class="gift-card" onclick="openGift('love')">
+                <div class="gift-icon">💝</div>
+                <h3>A Love Message</h3>
+                <p>Something from my heart</p>
+                <span>Open Gift →</span>
+            </div>
+
+            <div class="gift-card" onclick="openGift('promise')">
+                <div class="gift-icon">🌹</div>
+                <h3>A Special Promise</h3>
+                <p>Something I promise you</p>
+                <span>Open Gift →</span>
+            </div>
+
+            <div class="gift-card" onclick="openGift('dream')">
+                <div class="gift-icon">✨</div>
+                <h3>A Beautiful Wish</h3>
+                <p>A wish for your future</p>
+                <span>Open Gift →</span>
+            </div>
+
+        </div>
+
+        <button class="main-btn" onclick="showSection('gallery')">
+            Visit Your Memory Garden 🌸
+        </button>
+
+    </section>
+
+
+    <!-- Gallery -->
+    <section class="screen content-section hidden" id="gallery">
+
+        <p class="eyebrow">EVERY PICTURE TELLS A STORY</p>
+
+        <h1 class="section-title">Dishu's Memory Garden 🌸</h1>
+
+        <p class="section-description">
+            A little space for your most beautiful memories.
+        </p>
+
+        <label class="upload-btn">
+            + Add Your Pictures
+            <input type="file" id="photoUpload" accept="image/*" multiple hidden>
+        </label>
+
+        <div class="photo-gallery" id="photoGallery">
+
+            <div class="photo-placeholder">
+                <span>📸</span>
+                <p>Your beautiful memories will appear here.</p>
+            </div>
+
+        </div>
+
+        <button class="main-btn" onclick="showSection('letter')">
+            Read Your Special Letter 💌
+        </button>
+
+    </section>
+
+
+    <!-- Love Letter -->
+    <section class="screen content-section hidden" id="letter">
+
+        <p class="eyebrow">A LETTER WRITTEN WITH LOVE</p>
+
+        <h1 class="section-title">For My Dishu 💗</h1>
+
+        <div class="letter-card">
+
+            <p class="letter-heading">My Dearest Dishu,</p>
+
+            <p>
+                I wish I could wrap all the happiness in
+                this universe and gift it to you today.
+            </p>
+
+            <p>
+                You deserve beautiful mornings, peaceful
+                nights, endless laughter and dreams that
+                turn into reality.
+            </p>
+
+            <p>
+                No matter how many birthdays pass,
+                I hope you always remember how precious
+                and special you are.
+            </p>
+
+            <p>
+                Keep smiling, keep shining and never
+                stop being the wonderful person you are.
+            </p>
+
+            <p class="letter-ending">
+                Happy Birthday, My Love Dishu ❤️
+            </p>
+
+            <p class="letter-signature">
+                With all my love,<br>
+                Yours Forever ❤️
+            </p>
+
+        </div>
+
+        <button class="main-btn" onclick="celebrate()">
+            Make a Wish, Dishu! 🎆
+        </button>
+
+    </section>
+
+
+    <!-- Final Celebration -->
+    <section class="screen final-section hidden" id="final">
+
+        <div class="final-heart">💖</div>
+
+        <p class="eyebrow">A UNIVERSE FULL OF LOVE</p>
+
+        <h1 class="final-title">You Are My Happiness</h1>
+
+        <h2 class="dish-name">Forever, Dishu ❤️</h2>
+
+        <p class="final-message">
+            The stars may fade, the flowers may fall,
+            but my wish for your happiness will always remain.
+        </p>
+
+        <button class="main-btn" onclick="celebrate()">
+            Celebrate Again 🎉
+        </button>
+
+        <button class="text-btn" onclick="showSection('home')">
+            Return to the Beginning ↺
+        </button>
+
+    </section>
+
+
+    <!-- Navigation -->
+    <nav class="bottom-nav hidden" id="navigation">
+
+        <button onclick="showSection('birthday')">🎂<span>Birthday</span></button>
+        <button onclick="showSection('surprises')">🎁<span>Gifts</span></button>
+        <button onclick="showSection('gallery')">🌸<span>Memories</span></button>
+        <button onclick="showSection('letter')">💌<span>Letter</span></button>
+
+    </nav>
+
+
+    <!-- Popup -->
+    <div class="modal hidden" id="giftModal">
+
+        <div class="modal-card">
+
+            <button class="close-btn" onclick="closeGift()">×</button>
+
+            <div class="modal-icon" id="modalIcon">💝</div>
+
+            <h2 id="modalTitle">A Message For You</h2>
+
+            <p id="modalMessage"></p>
+
+            <button class="main-btn" onclick="closeGift()">
+                Close With Love ❤️
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- Celebration particles -->
+    <div id="celebration"></div>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
